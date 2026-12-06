@@ -1,4 +1,4 @@
-﻿校验对象：discount-authority-matrix.xlsx（6 工作表）、discount-authority-rules.md（8292 字符）、数据源 v1.0.0
+校验对象：discount-authority-matrix.xlsx（6 工作表）、discount-authority-rules.md（8292 字符）、数据源 v1.0.0
 
 PASS  AC1 矩阵 5 角色 × 5 产品 = 25 格，示例版全部填入虚构值
       工作表 6 个： 01-图示与说明，02-空白模板，03-虚构示例版，04-赠送权益与条款，05-等效折扣率演示，06-报价校核表
