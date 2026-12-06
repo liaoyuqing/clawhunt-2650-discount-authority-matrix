@@ -1,0 +1,18 @@
+# 报价校核输入样例：与数据源 data/matrix.yaml 的 EX-B 算例一致
+role: sales
+special_terms: []
+lines:
+  - product: open_desk
+    months: 12
+    quantity: 10
+    unit_price_cents: 120000
+    discount_bps: 400
+    free_rent_days: 0
+    meeting_room_hours: 0
+  - product: meeting_room
+    months: 6
+    quantity: 4
+    unit_price_cents: 90000
+    discount_bps: 900
+    free_rent_days: 9
+    meeting_room_hours: 2

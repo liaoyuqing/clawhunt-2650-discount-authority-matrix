@@ -1,0 +1,145 @@
+# 折扣权限矩阵 · 唯一数据源（single source of truth）
+# 本文件同时驱动：dist/discount-authority-matrix.xlsx（空白模板 / 示例版 / 报价校核）
+# 与 docs/discount-authority-rules.md 中的全部数值；改动这里后重跑 scripts/build_matrix.py 即可重建。
+# 全表为虚构演示数据，与任何真实企业、真实价格、真实人员无关。
+
+meta:
+  version: "1.0.0"
+  title: "会员空间平台 · 折扣权限矩阵"
+  price_unit: "分"
+  rate_unit: "基点（1 bp = 0.01 个百分点）"
+  bp_scale: 10000
+  disclosure: "示例值均为虚构，仅用于流程演示与系统实现参照"
+
+roles:
+  - {code: sales, name: 业务员, rank: 1}
+  - {code: senior_sales, name: 资深业务员, rank: 2}
+  - {code: investment_manager, name: 招商主管, rank: 3}
+  - {code: operations_director, name: 运营总监, rank: 4}
+  - {code: general_manager, name: 总经理, rank: 5}
+
+products:
+  - {code: open_desk, name: 开放工位, charging_unit: 工位·月}
+  - {code: fixed_desk, name: 固定工位, charging_unit: 工位·月}
+  - {code: private_office, name: 独立办公室, charging_unit: 间·月}
+  - {code: whole_floor, name: 整层定制, charging_unit: 层·月}
+  - {code: meeting_room, name: 会议室与活动场地, charging_unit: 场次折算·月}
+
+# 单元格 = 该角色对该产品可直接给出的最大折扣率（不含租期加成）
+limits_bps:
+  sales:
+    open_desk: 300
+    fixed_desk: 400
+    private_office: 500
+    whole_floor: 200
+    meeting_room: 600
+  senior_sales:
+    open_desk: 400
+    fixed_desk: 500
+    private_office: 700
+    whole_floor: 300
+    meeting_room: 800
+  investment_manager:
+    open_desk: 600
+    fixed_desk: 700
+    private_office: 1000
+    whole_floor: 500
+    meeting_room: 1200
+  operations_director:
+    open_desk: 800
+    fixed_desk: 1000
+    private_office: 1500
+    whole_floor: 800
+    meeting_room: 1800
+  general_manager:
+    open_desk: 1000
+    fixed_desk: 1200
+    private_office: 2000
+    whole_floor: 1200
+    meeting_room: 2500
+
+# 租期加成：仅一档，满门槛加一次，不累加
+lease_bonus:
+  threshold_months: 24
+  bonus_bps: 200
+  note: "租期满 24 个月时，该行对应的角色上限加 2 个百分点；不足 24 个月不加成，也不按档累加"
+
+# 赠送权益上限（每份报价单合计口径）
+benefit_caps:
+  sales: {free_rent_days: 9, meeting_room_hours: 4}
+  senior_sales: {free_rent_days: 12, meeting_room_hours: 8}
+  investment_manager: {free_rent_days: 18, meeting_room_hours: 12}
+  operations_director: {free_rent_days: 24, meeting_room_hours: 18}
+  general_manager: {free_rent_days: 30, meeting_room_hours: 24}
+
+# 特殊条款：是否必须审批由 special_term_approval 按角色给出
+special_terms:
+  - code: deposit_waiver
+    name: 免押金
+    cap: "最多减免 2 个月押金"
+  - code: deferred_payment
+    name: 延期付款
+    cap: "最多延后 60 天收款"
+
+special_term_approval:
+  sales:
+    deposit_waiver: operations_director
+    deferred_payment: general_manager
+  senior_sales:
+    deposit_waiver: operations_director
+    deferred_payment: general_manager
+  investment_manager:
+    deposit_waiver: operations_director
+    deferred_payment: general_manager
+  operations_director:
+    deposit_waiver: general_manager
+    deferred_payment: general_manager
+  general_manager:
+    deposit_waiver: self
+    deferred_payment: self
+
+# 文档与校验共用的两个折算算例
+examples:
+  - id: EX-A
+    title: "单行报价：折扣与免租期并存，先折算再比上限"
+    role: investment_manager
+    focus: "折扣 8.00% 看似在上限内，加上 9 天免租期后等效折扣率 9.25%，仍在 12.00% 上限内"
+    lines:
+      - product: private_office
+        months: 24
+        quantity: 1
+        unit_price_cents: 480000
+        discount_bps: 800
+        free_rent_days: 9
+        meeting_room_hours: 0
+  - id: EX-B
+    title: "两行报价：审批层级由超出上限最多的一行决定"
+    role: sales
+    focus: "第二行超出 800 bp，第一行只超出 100 bp，整单按第二行所需的运营总监层级审批"
+    lines:
+      - product: open_desk
+        months: 12
+        quantity: 10
+        unit_price_cents: 120000
+        discount_bps: 400
+        free_rent_days: 0
+        meeting_room_hours: 0
+      - product: meeting_room
+        months: 6
+        quantity: 4
+        unit_price_cents: 90000
+        discount_bps: 900
+        free_rent_days: 9
+        meeting_room_hours: 2
+  - id: EX-C
+    title: "越界报价：超出总经理上限必须线下特批"
+    role: general_manager
+    focus: "等效折扣率 26.00% 高于总经理 25.00% 上限，系统拒绝提交，转线下特批"
+    lines:
+      - product: meeting_room
+        months: 12
+        quantity: 2
+        unit_price_cents: 100000
+        discount_bps: 2600
+        free_rent_days: 0
+        meeting_room_hours: 0

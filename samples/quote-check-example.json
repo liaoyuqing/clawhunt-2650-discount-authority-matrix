@@ -1,0 +1,33 @@
+{
+  "id": null,
+  "role": "sales",
+  "list_cents": 16560000,
+  "net_cents": 15681600,
+  "equivalent_bps": 530,
+  "governing_line": 2,
+  "max_excess_bps": 800,
+  "required_role": "operations_director",
+  "offline": false,
+  "benefit_overrun": false,
+  "special_terms": [],
+  "lines": [
+    {
+      "index": 1,
+      "product": "open_desk",
+      "months": 12,
+      "limit_bps": 300,
+      "effective_bps": 400,
+      "excess_bps": 100,
+      "required_role": "senior_sales"
+    },
+    {
+      "index": 2,
+      "product": "meeting_room",
+      "months": 6,
+      "limit_bps": 600,
+      "effective_bps": 1400,
+      "excess_bps": 800,
+      "required_role": "operations_director"
+    }
+  ]
+}
