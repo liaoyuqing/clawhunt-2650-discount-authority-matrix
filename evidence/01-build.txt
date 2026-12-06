@@ -1,7 +1,8 @@
 ﻿[build] 数据源 data/matrix.yaml
 [build] 工作表 6 个: 01-图示与说明, 02-空白模板, 03-虚构示例版, 04-赠送权益与条款, 05-等效折扣率演示, 06-报价校核表
-[build] 已写出 dist/discount-authority-matrix.xlsx (20266 字节)
+[build] 已写出 deliverables/discount-authority-matrix.xlsx (20266 字节)
 [build] 角色 5 个, 空间产品 5 类, 矩阵单元格 25 个
 build exit=0
-[docs] 已写出 docs/discount-authority-rules.md (8267 字符)
+[docs] 已写出 docs/discount-authority-rules.md (8283 字符)
 docs exit=0
+[docs] 已写出 docs/discount-authority-rules.md (8292 字符)

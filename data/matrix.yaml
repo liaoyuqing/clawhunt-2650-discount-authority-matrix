@@ -1,5 +1,5 @@
 # 折扣权限矩阵 · 唯一数据源（single source of truth）
-# 本文件同时驱动：dist/discount-authority-matrix.xlsx（空白模板 / 示例版 / 报价校核）
+# 本文件同时驱动：deliverables/discount-authority-matrix.xlsx（空白模板 / 示例版 / 报价校核）
 # 与 docs/discount-authority-rules.md 中的全部数值；改动这里后重跑 scripts/build_matrix.py 即可重建。
 # 全表为虚构演示数据，与任何真实企业、真实价格、真实人员无关。
 

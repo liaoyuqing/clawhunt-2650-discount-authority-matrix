@@ -126,7 +126,7 @@ def render(policy: Policy) -> str:
     parts: list[str] = []
     parts.append("# 折扣权限矩阵 · 规则说明")
     parts.append("")
-    parts.append("数据集版本 v" + policy.version + "。本文档与 `dist/discount-authority-matrix.xlsx` 均由 "
+    parts.append("数据集版本 v" + policy.version + "。本文档与 `deliverables/discount-authority-matrix.xlsx` 均由 "
                  "`data/matrix.yaml` 生成：改 YAML 后重跑 `python scripts/build_matrix.py` 与 "
                  "`python scripts/build_docs.py`，两份交付物同步更新。")
     parts.append("")
@@ -260,7 +260,7 @@ def render(policy: Policy) -> str:
     parts.append("")
     parts.append("## 九、在 Excel 模板中的落地")
     parts.append("")
-    parts.append("`dist/discount-authority-matrix.xlsx` 共 6 个工作表，空白模板与示例版是同一工作簿里的两个工作表，"
+    parts.append("`deliverables/discount-authority-matrix.xlsx` 共 6 个工作表，空白模板与示例版是同一工作簿里的两个工作表，"
                  "表名与标题都可以直接分辨：")
     parts.append("")
     parts.append(_table(
@@ -270,7 +270,7 @@ def render(policy: Policy) -> str:
             ["02-空白模板", "空白", "5×5 空单元格 + 0–100% 填写校验，交给业务填"],
             ["03-虚构示例版", "已填值", "5×5 虚构上限 + 租期加成块；下级高于上级时自动标红"],
             ["04-赠送权益与条款", "只读", "免租天数、会议室小时上限与特殊条款审批人"],
-            ["05-等效折扣率演示", "算例", "3 个算例逐格列出，金额列带公式"],
+            ["05-等效折扣率演示", "算例", "3 个算例逐格列出，静态数值 + 每行复算公式文本"],
             ["06-报价校核表", "填写位", "逐步公式：算等效折扣率、超限基点与所需审批层级"],
         ]
     ))

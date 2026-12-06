@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """对 4 条验收标准做机器校验，逐条打印 PASS/FAIL 并给出实际值。
 
-用法：python scripts/validate_matrix.py [--xlsx dist/discount-authority-matrix.xlsx]
+用法：python scripts/validate_matrix.py [--xlsx deliverables/discount-authority-matrix.xlsx]
 退出码：0 = 全部 PASS；1 = 至少一条 FAIL；2 = 交付物缺失。
 """
 
@@ -165,7 +165,7 @@ def check_ac4(rep: Report, wb, policy) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="校验 4 条验收标准")
-    parser.add_argument("--xlsx", default=str(ROOT / "dist" / "discount-authority-matrix.xlsx"))
+    parser.add_argument("--xlsx", default=str(ROOT / "deliverables" / "discount-authority-matrix.xlsx"))
     parser.add_argument("--data", default=str(ROOT / "data" / "matrix.yaml"))
     parser.add_argument("--docs", default=str(ROOT / "docs" / "discount-authority-rules.md"))
     args = parser.parse_args(argv)

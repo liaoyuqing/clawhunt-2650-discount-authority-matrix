@@ -2,7 +2,7 @@
 """从唯一数据源 data/matrix.yaml 生成折扣权限矩阵工作簿。
 
 用法：
-    python scripts/build_matrix.py --out dist/discount-authority-matrix.xlsx
+    python scripts/build_matrix.py --out deliverables/discount-authority-matrix.xlsx
     python scripts/build_matrix.py --out out.xlsx --data data/matrix.yaml
 
 本脚本不写死任何业务数字：所有角色、产品、上限、加成、权益与算例都来自 YAML。
@@ -34,7 +34,7 @@ def _rel(path) -> str:
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="生成折扣权限矩阵 xlsx（空白模板 + 虚构示例版）")
     parser.add_argument("--data", default=str(ROOT / "data" / "matrix.yaml"), help="唯一数据源 YAML 路径")
-    parser.add_argument("--out", default=str(ROOT / "dist" / "discount-authority-matrix.xlsx"),
+    parser.add_argument("--out", default=str(ROOT / "deliverables" / "discount-authority-matrix.xlsx"),
                         help="输出 xlsx 路径")
     return parser.parse_args(argv)
 

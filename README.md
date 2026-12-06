@@ -7,7 +7,7 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| `dist/discount-authority-matrix.xlsx` | 6 个工作表：图示说明、空白模板、虚构示例版、权益与条款、等效折扣率演示、报价校核表 |
+| `deliverables/discount-authority-matrix.xlsx` | 6 个工作表：图示说明、空白模板、虚构示例版、权益与条款、等效折扣率演示、报价校核表 |
 | `docs/discount-authority-rules.md` | 规则说明：角色/产品口径、25 格矩阵（基础与租期加成两档）、赠送权益、特殊条款、等效折扣率公式与算例、多行定级、越界特批 |
 | `data/matrix.yaml` | 唯一数据源（角色、产品、25 格上限、租期加成、权益上限、条款审批映射、算例） |
 | `data/quote-example.yaml` | 一张两行报价单的输入样例，用于跑通校核脚本 |
@@ -49,7 +49,7 @@ src/excel.py    openpyxl 渲染：条件格式、数据校验、公式列
 scripts/        build_matrix.py / build_docs.py / validate_matrix.py / check_quote.py
 tests/          pytest 回归用例
 docs/           生成的规则说明
-dist/           生成的 Excel 工作簿
+deliverables/   生成的 Excel 工作簿
 ```
 
 ## 规则要点（详见 docs/discount-authority-rules.md）
